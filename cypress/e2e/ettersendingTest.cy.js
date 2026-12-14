@@ -123,4 +123,29 @@ describe('Tester ettersendingsløpet', () => {
       cy.contains('p', text).should('be.visible');
     });
   });
+
+  it('Shows a generic upload error instead of a virus warning when virus scanning fails', () => {
+    cy.intercept('POST', '/sendinn/api/backend/frontend/v1/soknad/ettersending-default/vedlegg/*/fil', {
+      statusCode: 400,
+      body: {
+        arsak: 'Virus scan failed',
+        errorCode: 'illegalAction.virusScanFailed',
+        message: 'Opplasting feilet',
+        timeStamp: '2026-12-11T00:00:00Z',
+      },
+    }).as('uploadFile');
+
+    cy.visit('/ettersending-default');
+
+    cy.get('[data-cy="VedleggContainer"]')
+      .eq(0)
+      .within(() => {
+        cy.get('[data-cy="filvelgerKnapp"]').should('be.visible').selectFile('cypress/fixtures/MarcusAurelius.jpeg');
+        cy.wait('@uploadFile');
+        cy.contains('Det oppsto en feil under opplasting av filen. Prøv igjen senere.').should('be.visible');
+        cy.contains(/virus/i).should('not.exist');
+      });
+
+    cy.contains('Det har skjedd en feil').should('not.be.visible');
+  });
 });

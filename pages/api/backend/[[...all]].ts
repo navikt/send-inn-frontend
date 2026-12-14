@@ -58,7 +58,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       ...(envQualifier && { 'Nav-Env-Qualifier': envQualifier }),
     },
     responseType: 'stream',
-    timeout: 180000,
+    // Under HAProxy timeout-server (300s), med margin for opplasting, virussjekk (opptil 100s) og PDF-konvertering.
+    timeout: 290000,
     maxContentLength: Infinity,
     maxBodyLength: Infinity,
   })

@@ -22,7 +22,7 @@
     "message": "Summen av storleiken på opplasta filer for denne dokumentasjonen overskrid maksimal tillaten storleik. Den maksimale storleiken er 150MB totalt."
   },
   "illegalAction.virusScanFailed": {
-    "message": "Fila du har lasta opp inneheld virus. Prøv igjen med ei anna fil."
+    "message": "Det oppstod ein feil under opplasting av fila. Prøv igjen seinare."
   },
   "illegalAction.fileWithTooManyPages": {
     "message": "Fila du lasta opp har for mange sider. Det kan vere maksimalt 1000 sider."
